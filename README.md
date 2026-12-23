@@ -1,4 +1,4 @@
-]# Weekly System
+# Weekly System
 
 我的 Go 学习与学习周报系统练习仓库。
 
