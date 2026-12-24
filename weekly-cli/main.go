@@ -1,7 +1,15 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+)
 
 func main() {
-	fmt.Println("weekly-cli v0.1")
+	if len(os.Args) < 2 {
+		fmt.Println("用法： weekly-cli <目录>")
+		return
+	}
+	dir := os.Args[1]
+	fmt.Println("要分析的目录：", dir)
 }
