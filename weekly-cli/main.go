@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -11,5 +12,19 @@ func main() {
 		return
 	}
 	dir := os.Args[1]
-	fmt.Println("要分析的目录：", dir)
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		fmt.Println("读取目录失败:", err)
+		return
+	}
+	for _, entry := range entries { // 遍历目录里的每个条目（文件或子目录）
+		if entry.IsDir() { // 如果是子目录，先跳过；我们暂时只看当前目录的文件
+			continue
+		}
+		name := entry.Name()                                 // 取出文件名字符串
+		if strings.HasSuffix(strings.ToLower(name), ".md") { // 转小写后判断是否以 .md 结尾
+			fmt.Println(name) // 只打印 Markdown 文件
+		}
+	}
+
 }
