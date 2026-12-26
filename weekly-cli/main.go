@@ -2,11 +2,32 @@ package main
 
 import (
 	"fmt"
-	"os"
-	"path/filepath"
-	"strings"
-	"unicode"
+	"os"            // 用来读取命令行参数、目录和文件
+	"path/filepath" // 用来安全拼接目录和文件名
+	"strings"       // 用来判断字符串后缀、统计换行、转换大小写
+	"unicode"       // 用来判断一个字符是不是空白字符
 )
+
+func countLines(text string) int {
+	if text == "" {
+		return 0
+	}
+	lines := strings.Count(text, "\n")
+	if !strings.HasSuffix(text, "\n") {
+		lines++
+	}
+	return lines
+}
+
+func countChars(text string) int {
+	chars := 0
+	for _, r := range text {
+		if !unicode.IsSpace(r) {
+			chars++
+		}
+	}
+	return chars
+}
 
 func main() {
 	if len(os.Args) < 2 {
@@ -37,19 +58,9 @@ func main() {
 			fileCount++
 			text := string(data)
 
-			lines := strings.Count(text, "\n")
-			if text != "" && !strings.HasSuffix(text, "\n") {
-				lines++
-			}
-			totalLines += lines
-
-			for _, r := range text {
-				if !unicode.IsSpace(r) {
-					totalChars++
-				}
-			}
+			totalLines += countLines(text)
+			totalChars += countChars(text)
 		}
-
 	}
 	fmt.Println("Markdown 文件数", fileCount)
 	fmt.Println("总行数：", totalLines)
