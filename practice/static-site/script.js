@@ -13,3 +13,24 @@ button.addEventListener("click", () => {
         button.textContent = "切换深色模式";
     }
 });
+
+const helloButton=document.getElementById("hello-button");
+const greeting=document.getElementById("greeting");
+
+helloButton.addEventListener("click",async()=>{
+    greeting.textContent="请求中...";
+
+    try{
+        const response = await fetch("/hello?name=Aiying")
+        ;
+        if(!response.ok){
+            throw new Error("HTTP"+response.status)
+        }
+
+        const data=await response.json();
+
+        greeting.textContent=data.message;
+    }catch(error){
+        greeting.textContent="请求失败,"+error.message;
+    }
+});
