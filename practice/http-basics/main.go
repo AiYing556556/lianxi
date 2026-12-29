@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
@@ -16,7 +17,13 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 	if name == "" {
 		name = "world"
 	}
-	fmt.Fprintf(w, "hello,%s\n", name)
+	w.Header().Set("Content-Type", "application/json;charset=utf-8")
+	response := map[string]string{
+		"message": "hello," + name,
+	}
+	if err := json.NewEncoder(w).Encode(response); err != nil {
+		log.Println("编码 JSON 失败", err)
+	}
 }
 func main() {
 	http.HandleFunc("/ping", pingHandler)
