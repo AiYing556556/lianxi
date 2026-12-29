@@ -28,6 +28,7 @@ func helloHandler(w http.ResponseWriter, r *http.Request) {
 func main() {
 	http.HandleFunc("/ping", pingHandler)
 	http.HandleFunc("/hello", helloHandler)
+	http.Handle("/", http.FileServer(http.Dir("../static-site")))
 	log.Println("server running at http://127.0.0.1:8080")
 	err := http.ListenAndServe("127.0.0.1:8080", nil)
 	if err != nil {
